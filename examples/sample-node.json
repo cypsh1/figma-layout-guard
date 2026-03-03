@@ -1,0 +1,70 @@
+{
+  "id": "1:1",
+  "name": "GuessAskContainer",
+  "type": "FRAME",
+  "layoutMode": "HORIZONTAL",
+  "counterAxisAlignItems": "CENTER",
+  "itemSpacing": 6,
+  "paddingLeft": 6,
+  "paddingRight": 6,
+  "paddingTop": 0,
+  "paddingBottom": 0,
+  "layoutSizingHorizontal": "FIXED",
+  "layoutSizingVertical": "FIXED",
+  "absoluteBoundingBox": {
+    "width": 269,
+    "height": 44
+  },
+  "children": [
+    {
+      "id": "1:2",
+      "name": "AskChip",
+      "type": "FRAME",
+      "layoutMode": "HORIZONTAL",
+      "counterAxisAlignItems": "CENTER",
+      "paddingLeft": 8,
+      "paddingRight": 8,
+      "paddingTop": 12,
+      "paddingBottom": 12,
+      "layoutSizingHorizontal": "FIXED",
+      "layoutSizingVertical": "FIXED",
+      "absoluteBoundingBox": {
+        "width": 153,
+        "height": 44
+      },
+      "cornerRadius": 8,
+      "strokes": [
+        {
+          "type": "SOLID",
+          "color": { "r": 0.88, "g": 0.88, "b": 0.88, "a": 1 }
+        }
+      ],
+      "strokeWeight": 1,
+      "children": [
+        {
+          "id": "1:3",
+          "name": "AskText",
+          "type": "TEXT",
+          "characters": "I want to meet nearby people",
+          "style": {
+            "fontFamily": "PingFang SC",
+            "fontSize": 14,
+            "lineHeightPx": 19,
+            "fontWeight": 400,
+            "textAlignHorizontal": "LEFT"
+          },
+          "fills": [
+            {
+              "type": "SOLID",
+              "color": { "r": 0.2, "g": 0.22, "b": 0.25, "a": 1 }
+            }
+          ],
+          "absoluteBoundingBox": {
+            "width": 120,
+            "height": 19
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+---
+description: Verified Figma-to-CSS workflow using MCP + raw API + mechanical translation.
+globs: "**/*.{vue,tsx,jsx,css,scss}"
+alwaysApply: false
+---
+
+# Figma To CSS Guardrails
+
+## Workflow Selection
+1. Use MCP `get_metadata` and `get_screenshot` to understand structure and visual intent.
+2. Use raw Figma API data for layout truth (`layoutMode`, `itemSpacing`, `padding`, sizing).
+3. Run `figma-to-css` to mechanically translate all node properties.
+4. Adapt output to target stack conventions (React/Vue/uni-app) without dropping layout semantics.
+
+## Translation Rules
+- `layoutMode: VERTICAL|HORIZONTAL` -> must map to `display:flex` + direction.
+- `layoutSizingHorizontal: FILL` -> `width: 100%` (ensure border-box behavior globally).
+- `layoutSizingVertical: FILL` in column parent -> prefer `flex: 1`.
+- `itemSpacing` -> `gap`.
+- `padding*` -> `padding` shorthand.
+- `clipsContent: true` -> `overflow: hidden`.
+
+## Risk Checks
+- FIXED width with text descendants may overflow after unit conversion.
+- If width is fixed and padding exists, validate `box-sizing: border-box`.
+- Do not treat MCP-generated code as final truth; reconcile with raw node semantics.
+
+## Validation Checklist
+- Every translated node with `layoutMode` has explicit flex declaration.
+- No critical warning from translation output is left unresolved.
+- Visual diff with screenshot has no obvious spacing or alignment regression.

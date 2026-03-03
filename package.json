@@ -1,0 +1,27 @@
+{
+  "name": "figma-layout-guard",
+  "version": "0.1.0",
+  "description": "Turn Figma-to-code into a verifiable workflow with raw API data, CSS translation, and risk checks.",
+  "license": "MIT",
+  "type": "commonjs",
+  "bin": {
+    "figma-get-node-raw": "./scripts/figma-get-node-raw.js",
+    "figma-to-css": "./scripts/figma-to-css.js"
+  },
+  "scripts": {
+    "demo:translate": "node scripts/figma-to-css.js examples/sample-node.json",
+    "demo:node": "node scripts/figma-get-node-raw.js",
+    "check": "node --check scripts/figma-get-node-raw.js && node --check scripts/figma-to-css.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "figma",
+    "cursor",
+    "mcp",
+    "design-to-code",
+    "css",
+    "frontend"
+  ]
+}
